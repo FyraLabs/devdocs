@@ -33,7 +33,7 @@
     "serve": "^14.2.8",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.171.0"
   },
   "workspaces": [
     "."
