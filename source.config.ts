@@ -33,6 +33,18 @@ export default defineConfig({
         { ...rhai, aliases: ["rhai"] },
       ],
       inline: "tailing-curly-colon",
+      themes: {
+        light: "github-light-default",
+        dark: "github-dark-default",
+      },
+      // a few github-light-default colors (comments, ANSI white, purple) dip under 4.5:1 on the code block background
+      colorReplacements: {
+        "github-light-default": {
+          "#6e7781": "#59636e",
+          "#8c959f": "#59636e",
+          "#8250df": "#6639ba",
+        },
+      },
     },
     remarkPlugins: [remarkMdxMermaid],
 
