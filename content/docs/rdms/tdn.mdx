@@ -34,7 +34,7 @@ Taidan walks the user through, in order:
 - Location services
 - Analytics
 - Drivers and codecs
-- Tweaks
+- Tweaks (Ultramarine's [`umcli` tweaks](https://wiki.ultramarine-linux.org/en/usage/umcli/))
 - Summary, install progress (with a log view), and a completion page
 
 <Callout type="warning">
@@ -52,7 +52,7 @@ Taidan runs on first boot when `/.unconfigured` or `/var/.unconfigured` exists. 
 - `taidan-initial-setup-reconfiguration.service` pulls in the above and holds back gettys and the
   display manager until setup is done.
 
-Because of Fedora packaging limitations, Taidan doesn't ship a systemd preset. Your distro's presets need to
+If your distro is Fedora based (or uses systemd `.preset` files), it's presets need to
 `enable taidan-initial-setup-reconfiguration.service`.
 
 Logs go to the journal, specifically, `/var/log/taidan.stdout.log` and `/var/log/taidan.stderr.log`.
@@ -164,7 +164,7 @@ Hyperlegible Next.
 
 If the user leaves analytics on, Taidan sends one [Plausible] pageview at the end of setup, with
 `VERSION_ID=` and `VARIANT_ID=` from os-release, the CPU architecture, and whether the device is a
-Chromebook, Surface or Raspberry Pi (from the `ultramarine-release-*` package). Nothing is sent
+Chromebook, Surface, or Raspberry Pi (from the `ultramarine-release-*` package). Nothing is sent
 offline or when the `analytics` page is skipped.
 
 ### Runtime Fluent Loader
