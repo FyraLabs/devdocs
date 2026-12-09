@@ -138,6 +138,11 @@ let latest_ver = sourcehut("~kennylevinsen/greetd");
 let latest_commit = sourcehut_commit("~kennylevinsen/greetd");
 let raw_readme_content = sourcehut_rawfile("~kennylevinsen/greetd", master, "README.md");
 
+// There is also functions for chromium.googlesource.com!
+let latest_ver = google("chromium/src");
+// WARN: There is no `google_tag()`.
+let latest_commit = google_commit("chromium/src");
+
 // Just like Gitea, Forgejo requires specifiying a custom domain, and has the same functions available.
 let latest_ver = forgejo("forgejo.ellis.link", "continuwuation/continuwuity");
 let latest_tag = forgejo_tag("forgejo.ellis.link", "continuwuation/continuwuity");
