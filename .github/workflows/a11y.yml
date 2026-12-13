@@ -1,0 +1,37 @@
+name: Accessibility
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - next
+permissions:
+  contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  FORCE_COLOR: 1
+
+jobs:
+  axe:
+    name: WCAG 2.2 AA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set Up PNPM
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          version: 11
+          cache: true
+          runtime: node@lts
+
+      - name: Build with Next.js
+        run: pnpm run build
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run axe
+        run: pnpm test:a11y

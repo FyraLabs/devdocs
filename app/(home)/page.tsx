@@ -2,6 +2,13 @@ import { Card, Cards } from "fumadocs-ui/components/card";
 import { source } from "@/lib/source";
 import { icons as lucideIcons } from "lucide-react";
 import { createElement } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fyra Developer",
+  description:
+    "Documentation for contributors and developers hacking on Fyra Labs projects.",
+};
 
 const FYRA_PROJECTS = [
   {

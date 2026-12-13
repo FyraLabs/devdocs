@@ -25,3 +25,6 @@ yarn-error.log*
 .vercel
 .wrangler
 next-env.d.ts
+# playwright
+/test-results/
+/playwright-report/
