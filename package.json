@@ -8,6 +8,7 @@
     "start": "serve out",
     "preview": "next build && wrangler dev",
     "deploy": "next build && wrangler deploy",
+    "test:a11y": "playwright test",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
     "postinstall": "fumadocs-mdx"
   },
@@ -24,6 +25,8 @@
     "zbsearch": "^4.0.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
